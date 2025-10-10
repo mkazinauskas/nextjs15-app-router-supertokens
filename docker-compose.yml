@@ -1,0 +1,12 @@
+services:
+  supertokens-core:
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+    container_name: supertokens-core
+    restart: unless-stopped
+    ports:
+      - "3567:3567"
+    environment:
+      # Comma separated list of API keys accepted by the core. Update to your desired secret.
+      - SUPERTOKENS_API_KEYS=dev-secret-key
+      # Enable verbose logging while developing locally.
+      - SUPERTOKENS_LOG_LEVEL=INFO
