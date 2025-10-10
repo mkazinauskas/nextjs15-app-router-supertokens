@@ -16,7 +16,19 @@ export const frontendConfig = (): SuperTokensConfig => ({
     websiteBasePath: "/auth",
   },
   recipeList: [
-    EmailPasswordReact.init(),
+    EmailPasswordReact.init({
+      getRedirectionURL: async (context) => {
+        if (context.action === "SUCCESS") {
+          if (context.redirectToPath !== undefined) {
+            return context.redirectToPath;
+          }
+
+          return "/dashboard";
+        }
+
+        return undefined;
+      },
+    }),
     SessionReact.init({
       exposeAccessTokenToFrontendInCookieBasedAuth: true,
     }),
