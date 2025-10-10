@@ -11,6 +11,19 @@ const isLocalCore =
   !process.env.SUPERTOKENS_CONNECTION_URI &&
   process.env.NODE_ENV !== "production";
 
+const resolvePostAuthRedirect = () => {
+  if (typeof window === "undefined") {
+    return "/dashboard";
+  }
+
+  try {
+    const currentUrl = new URL(window.location.href);
+    return currentUrl.searchParams.get("redirectToPath") ?? "/dashboard";
+  } catch {
+    return "/dashboard";
+  }
+};
+
 export const frontendConfig = (): SuperTokensConfig => ({
   appInfo: {
     appName: process.env.NEXT_PUBLIC_APP_NAME ?? "Next.js App Router",
@@ -20,18 +33,21 @@ export const frontendConfig = (): SuperTokensConfig => ({
     websiteBasePath: "/auth",
   },
   recipeList: [
-    EmailPasswordReact.init(),
+    EmailPasswordReact.init({
+      onHandleEvent: async (context) => {
+        if (context.action === "SUCCESS" && typeof window !== "undefined") {
+          const destination = resolvePostAuthRedirect();
+          window.location.replace(destination);
+        }
+      },
+    }),
     SessionReact.init({
       sessionTokenBackendDomain: isLocalCore ? apiDomain : undefined,
     }),
   ],
   getRedirectionURL: async (context) => {
     if (context.action === "SUCCESS") {
-      if (context.redirectToPath !== undefined) {
-        return context.redirectToPath;
-      }
-
-      return "/dashboard";
+      return resolvePostAuthRedirect();
     }
 
     return undefined;

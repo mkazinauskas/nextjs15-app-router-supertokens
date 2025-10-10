@@ -16,5 +16,9 @@ export default function AuthRoute() {
     }
   }, [session.loading, session.doesSessionExist, router]);
 
+  if (!session.loading && session.doesSessionExist) {
+    return null;
+  }
+
   return <AuthPage preBuiltUIList={[EmailPasswordPreBuiltUI]} />;
 }
