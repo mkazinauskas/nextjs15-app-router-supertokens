@@ -22,13 +22,21 @@ npm install
    npm run dev
    ```
 
-Visit [http://localhost:3000](http://localhost:3000) and sign in via `/auth`; successful authentication redirects to `/dashboard`.
+## Available Routes
+
+- `/` – landing page that auto-links to the dashboard for signed-in users or the auth flow otherwise.
+- `/auth` – SuperTokens email/password authentication UI.
+- `/dashboard` – protected app dashboard shown after sign-in.
+- `/auth/dashboard` – SuperTokens admin dashboard (requires the dashboard API key).
+- `/api/me` – authenticated API endpoint returning the current session’s user info.
+- `/api/auth/*` – SuperTokens backend APIs (handled internally).
 
 ## Notes
 
 - `docker-compose.yml` provisions a development-only SuperTokens core. Update `SUPERTOKENS_API_KEYS` or persistence configuration as needed.
 - The default backend configuration automatically connects to the local core in non-production environments unless `SUPERTOKENS_CONNECTION_URI` is supplied.
 - The EmailPassword recipe redirects successful logins to `/dashboard`; adjust `frontendConfig` if you need different behaviour.
+- Set `SUPERTOKENS_API_KEY` (and optionally `SUPERTOKENS_DASHBOARD_API_KEY`) to secure the SuperTokens dashboard. In development the Docker compose file and backend default to `dev-secret-key`.
 
 ## Resources
 
